@@ -1,0 +1,117 @@
+.page {
+  min-height: 100svh;
+  padding: 64px 24px 120px;
+  background-color: var(--canvas);
+}
+
+.head {
+  max-width: 1100px;
+  margin: 0 auto 48px;
+}
+
+.pageTitle {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.pageNote {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.row {
+  max-width: 1100px;
+  margin: 0 auto 16px;
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0 4px 10px;
+  flex-wrap: wrap;
+}
+
+.index {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.note {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.sample {
+  padding: 52px 40px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+}
+
+.title {
+  font-size: clamp(2rem, 5.4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.marker {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  padding: 0 0.14em;
+}
+
+.markerInk {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+}
+
+.marker::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0.1em -0.02em 0.06em;
+  background-color: var(--accent);
+  border-radius: 0.28em;
+  transform: rotate(-1.4deg);
+}
+
+.small {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+}
+
+/* Each sample renders in its own candidate face. */
+.sample[data-font='onest'] { font-family: var(--f-onest), sans-serif; }
+.sample[data-font='golos'] { font-family: var(--f-golos), sans-serif; }
+.sample[data-font='madefor'] { font-family: var(--f-madefor), sans-serif; }
+.sample[data-font='manrope'] { font-family: var(--f-manrope), sans-serif; }
+.sample[data-font='commissioner'] { font-family: var(--f-commissioner), sans-serif; }
+
+@media (max-width: 640px) {
+  .page {
+    padding: 40px 16px 80px;
+  }
+
+  .sample {
+    padding: 32px 22px;
+    border-radius: 20px;
+  }
+}
