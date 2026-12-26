@@ -39,3 +39,26 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# --- old-mac migration: regenerable folders (reinstall with npm/pip) ---
+node_modules/
+.next/
+.nuxt/
+.turbo/
+.expo/
+.svelte-kit/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+Pods/
+DerivedData/
+.gradle/
+.parcel-cache/
+.cache/
+**/android/app/build/
+**/android/build/
+**/ios/build/

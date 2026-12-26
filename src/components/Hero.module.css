@@ -1,319 +1,348 @@
+/*
+ * Hero: split composition. Message on the left over plain white, one large
+ * orange plane on the right holding the photograph and the two numbers.
+ *
+ * Orange appears exactly twice: the highlighted word and that plane. Keeping it
+ * to one big surface is what makes it read as brand rather than decoration.
+ */
+
 .hero {
-  position: relative;
-  padding: 180px 0 64px;
-  overflow: hidden;
-  text-align: center;
-  display: flex;
+  padding: 72px 0 0;
+  background-color: var(--surface);
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  min-height: calc(100svh - 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
   align-items: center;
-  justify-content: center;
-  width: 100%;
+  gap: 64px;
 }
 
-/* Crisp SaaS Dotted Pattern Background */
-.pattern {
-  position: absolute;
-  top: -24px;
-  left: 0;
-  width: 100%;
-  height: calc(100% + 48px);
-  background-image: radial-gradient(circle, rgba(17, 17, 17, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-  z-index: 0;
-  animation: movePattern 15s linear infinite;
-}
+/* ── Left column ──────────────────────────────────────────────────── */
 
-@keyframes movePattern {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(24px); }
-}
-
-.glow1, .glow2 {
-  position: absolute;
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  filter: blur(120px);
-  z-index: 0;
-  opacity: 0.3;
-  pointer-events: none;
-}
-
-.glow1 {
-  background-color: rgba(255, 106, 0, 0.25);
-  top: -150px;
-  left: -150px;
-}
-
-.glow2 {
-  background-color: rgba(255, 122, 26, 0.2);
-  bottom: 0px;
-  right: -150px;
-}
-
-.container {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.content {
-  max-width: 800px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background-color: var(--color-white);
-  color: var(--color-text-dark);
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 13px;
-  margin-bottom: 24px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+.copy {
+  padding: 64px 0;
+  min-width: 0;
 }
 
 .title {
-  font-size: 64px;
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 4.6vw, 4.15rem);
   font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 24px;
-  color: var(--color-text-dark);
-  letter-spacing: -0.03em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-bottom: 22px;
 }
 
-.highlightWrapper {
-  position: relative;
-  display: inline-block;
-  white-space: nowrap;
-  margin-left: 6px;
-  margin-right: 12px;
+.accent {
+  color: var(--accent);
 }
 
-.highlight {
-  position: relative;
-  color: var(--color-primary);
-  z-index: 1;
+.lede {
+  max-width: 46ch;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+  margin-bottom: 28px;
 }
 
-.highlightSvg {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 112%;
-  height: 125%;
-  transform: translate(-50%, -50%);
-  z-index: 0;
-  pointer-events: none;
-  overflow: visible;
+.proof {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 36px;
 }
 
-.highlightPath {
-  stroke-dasharray: 600;
-  stroke-dashoffset: 600;
-  animation: drawHighlight 1.2s ease-out forwards;
-  animation-delay: 0.8s;
+.proof li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
-.highlightArrow {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: drawArrow 0.4s ease-out forwards;
-  animation-delay: 1.8s;
+.proof svg {
+  flex-shrink: 0;
+  color: var(--accent);
 }
 
-@keyframes drawHighlight {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes drawArrow {
-  to { stroke-dashoffset: 0; }
-}
-
-.description {
-  font-size: 18px;
-  color: #555;
-  line-height: 1.5;
-  margin-bottom: 40px;
-  max-width: 600px;
-}
+/* ── Actions ──────────────────────────────────────────────────────── */
 
 .actions {
   display: flex;
-  gap: 12px;
-  margin-bottom: 64px;
-}
-
-.stats {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  background-color: var(--color-white);
-  padding: 12px 24px;
-  border-radius: 100px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.statItem {
-  display: flex;
   align-items: center;
   gap: 12px;
+  margin-bottom: 44px;
 }
 
-.statIcon {
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 28px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out), scale 110ms ease-out;
+}
+
+.primary svg {
+  transition: transform 180ms var(--ease-out);
+}
+
+.primary:active {
+  scale: 0.98;
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out),
+    scale 110ms ease-out;
+}
+
+.secondary:active {
+  scale: 0.98;
+}
+
+/* ── Social proof ─────────────────────────────────────────────────── */
+
+.social {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  background-color: var(--color-bg-soft);
-  color: var(--color-primary);
-  border-radius: 50%;
+  gap: 14px;
 }
 
-.statText {
+.faces {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  flex-shrink: 0;
 }
 
-.statValue {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--color-text-dark);
-  line-height: 1.1;
+.faces li + li {
+  margin-left: -12px;
 }
 
-.statLabel {
-  font-size: 12px;
-  color: #666;
+.face {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+  object-fit: cover;
+}
+
+.socialText {
+  font-size: 13px;
+  line-height: 1.45;
   font-weight: 500;
+  color: var(--ink);
 }
 
-.statDivider {
-  width: 1px;
-  height: 32px;
-  background-color: rgba(0, 0, 0, 0.08);
+.socialText span {
+  font-weight: 400;
+  color: var(--ink-soft);
 }
 
-.scrollIndicator {
-  margin-top: 64px;
-  color: #ccc;
+/* ── Right column: the orange plane ───────────────────────────────── */
+
+.panel {
+  align-self: stretch;
   display: flex;
   align-items: center;
-  justify-content: center;
-  transition: color 0.3s ease;
-  animation: bounce 2s infinite;
+  min-width: 0;
+  padding: 40px 0;
 }
 
-.scrollIndicator:hover {
-  color: var(--color-primary);
+.panelInner {
+  width: 100%;
+  padding: 14px;
+  border-radius: 32px;
+  background-color: var(--accent);
 }
 
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-12px); }
-  60% { transform: translateY(-6px); }
+.shot {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.1;
+  border-radius: 22px;
+  background-color: var(--accent-deep);
 }
 
-@media (max-width: 992px) {
-  .hero {
-    padding: 140px 0 60px;
+.shotImage {
+  object-fit: cover;
+}
+
+.panelFoot {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 14px 10px;
+}
+
+.panelStat {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.panelValue {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--on-accent);
+}
+
+.panelLabel {
+  font-size: 12.5px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.panelDivider {
+  flex-shrink: 0;
+  width: 1px;
+  align-self: stretch;
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+/* ── Hover, pointer devices only ──────────────────────────────────── */
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background-color: var(--accent-deep);
   }
-  .title { font-size: 40px; }
-  .stats {
-    width: 100%;
-    padding: 16px;
-    border-radius: 20px;
+
+  .primary:hover svg {
+    transform: translateX(3px);
+  }
+
+  .secondary:hover {
+    background-color: var(--surface-muted);
+    border-color: var(--ink);
   }
 }
 
-@media (max-width: 576px) {
-  .hero {
-    padding: 120px 0 48px;
-  }
-  .title { 
-    font-size: 28px; 
-    line-height: 1.2;
-    word-break: break-word;
-  }
-  .highlightWrapper {
-    margin-left: 4px;
-    margin-right: 4px;
-  }
-  .badge {
-    font-size: 12px;
-    padding: 5px 10px;
-    margin-bottom: 16px;
-  }
-  .badgeIcon {
-    width: 14px;
-    height: 14px;
-  }
-  .description {
-    font-size: 14px;
-    margin-bottom: 24px;
-  }
-  .actions {
-    flex-direction: row;
-    width: 100%;
+/* ── Responsive ───────────────────────────────────────────────────── */
+
+@media (max-width: 1040px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
+    min-height: 0;
+    padding: 0 24px;
+  }
+
+  .copy {
+    padding: 48px 0 8px;
+  }
+
+  .title {
+    font-size: clamp(2.3rem, 7vw, 3.4rem);
+  }
+
+  .panel {
+    padding: 8px 0 56px;
+  }
+
+  .shot {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero {
+    padding-top: 64px;
+  }
+
+  .inner {
+    padding: 0 16px;
+  }
+
+  .copy {
+    padding: 36px 0 4px;
+  }
+
+  .title {
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
     margin-bottom: 32px;
   }
-  .actions a {
-    flex: 1;
-    padding: 12px 4px;
-    font-size: 13px;
-    text-align: center;
-    white-space: nowrap;
-  }
-  
-  .stats {
-    flex-direction: row;
+
+  .primary,
+  .secondary {
     justify-content: center;
-    padding: 10px 12px;
-    gap: 8px;
-    border-radius: 100px;
-    width: 100%;
-    max-width: 100%;
   }
-  .statItem {
-    flex-direction: column;
-    gap: 4px;
-    flex: 1;
-    min-width: 0;
+
+  .panelInner {
+    padding: 10px;
+    border-radius: 26px;
   }
-  .statIcon {
-    width: 28px;
-    height: 28px;
-    margin: 0 auto;
+
+  .shot {
+    aspect-ratio: 4 / 3.2;
+    border-radius: 18px;
   }
-  .statIcon svg {
-    width: 14px;
-    height: 14px;
+
+  .panelFoot {
+    gap: 16px;
+    padding: 16px 10px 8px;
   }
-  .statText {
-    align-items: center;
+
+  .panelValue {
+    font-size: 25px;
   }
-  .statValue {
-    font-size: 14px;
+
+  .panelLabel {
+    font-size: 11.5px;
   }
-  .statLabel {
-    font-size: 9px;
-    text-align: center;
+}
+
+/* ── Preference overrides ─────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .primary svg,
+  .secondary {
+    transition-duration: 1ms;
   }
-  .statDivider {
-    width: 1px;
-    height: 24px;
+
+  .primary:active,
+  .secondary:active {
+    scale: 1;
   }
-  .scrollIndicator {
-    margin-top: 32px;
+
+  .primary:hover svg {
+    transform: none;
   }
 }

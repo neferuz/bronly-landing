@@ -1,33 +1,20 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Wix_Madefor_Display, Wix_Madefor_Text } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
 
-const evolventa = localFont({
-  src: [
-    {
-      path: '../../public/fonts/Evolventa-Regular.ttf',
-      weight: '400',
-      style: 'normal',
-    },
-    {
-      path: '../../public/fonts/Evolventa-Bold.ttf',
-      weight: '700',
-      style: 'normal',
-    },
-    {
-      path: '../../public/fonts/Evolventa-Oblique.ttf',
-      weight: '400',
-      style: 'italic',
-    },
-    {
-      path: '../../public/fonts/Evolventa-BoldOblique.ttf',
-      weight: '700',
-      style: 'italic',
-    },
-  ],
-  variable: "--font-evolventa",
-  display: 'swap',
+/* One family, two optical sizes: Display sets the headlines, Text does the rest. */
+const display = Wix_Madefor_Display({
+  subsets: ["cyrillic", "latin"],
+  weight: ["700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const text = Wix_Madefor_Text({
+  subsets: ["cyrillic", "latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
+  display: "swap",
 });
 export const metadata: Metadata = {
   metadataBase: new URL('https://bronly.uz'),
@@ -89,12 +76,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className={evolventa.variable}>
-      <body>
-        <SmoothScroll>
-          {children}
-        </SmoothScroll>
-      </body>
+    <html lang="ru" className={`${display.variable} ${text.variable}`}>
+      {/* Lenis smooth scroll is off for now: it made scrolling feel heavy.
+          Re-enable by wrapping children in <SmoothScroll> once the design lands. */}
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,15 +1,50 @@
-:root {
-  --color-primary: #FF6A00;
-  --color-primary-hover: #FF7A1A;
-  --color-text-dark: #111111;
-  --color-black: #000000;
-  --color-white: #FFFFFF;
-  --color-bg-light: #F6F6F6;
-  --color-bg-soft: #FFF2E8;
+/*
+ * Design tokens.
+ *
+ * White page, orange brand, ink type. Orange carries the primary action and
+ * the one large colour plane in the hero; everything else stays white and
+ * neutral so the orange keeps its weight.
+ *
+ * Depth comes from hairline edges and surface contrast, not from blur.
+ */
 
-  --font-family-main: var(--font-evolventa), sans-serif;
+:root {
+  /* Canvas and surfaces */
+  --canvas: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-muted: #F7F7F6;
+  --line: #E8E8E6;
+  --line-strong: #D8D8D5;
+
+  /* Ink */
+  --ink: #131313;
+  --ink-soft: #6B6B66;
+  --ink-faint: #A3A39D;
+
+  /* Brand orange */
+  --accent: #FF6A00;
+  --accent-deep: #E85F00;
+  --accent-wash: #FFF1E6;
+  --on-accent: #FFFFFF;
+
+  /* Type. `--font-display` / `--font-sans` are injected by next/font in layout.tsx. */
+  --display: var(--font-display), system-ui, sans-serif;
+  --font-family-main: var(--font-sans), system-ui, sans-serif;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Legacy aliases kept so existing sections keep rendering. */
+  --color-primary: var(--accent);
+  --color-primary-hover: var(--accent-deep);
+  --color-text-dark: var(--ink);
+  --color-black: var(--ink);
+  --color-white: #FFFFFF;
+  --color-bg-light: var(--surface-muted);
+  --color-bg-soft: var(--accent-wash);
   --border-radius: 16px;
-  --transition-speed: 0.3s;
+  --transition-speed: 0.2s;
 }
 
 * {
@@ -28,10 +63,11 @@ body {
   overflow-x: hidden;
   overflow-x: clip;
   font-family: var(--font-family-main);
-  background-color: var(--color-bg-light);
-  color: var(--color-text-dark);
-  scroll-behavior: smooth;
+  background-color: var(--canvas);
+  color: var(--ink);
   -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 a {
@@ -43,64 +79,90 @@ ul {
   list-style: none;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
+/* Primary action: ink pill. Orange is reserved for the marker. */
 .btn-primary {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: inherit;
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  padding: 16px 32px;
-  border-radius: 12px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  padding: 15px 28px;
+  border-radius: 999px;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
   text-align: center;
-  transition: background-color var(--transition-speed) ease, transform 0.2s ease;
-  border: none;
+  border: 1px solid var(--accent);
   cursor: pointer;
+  transition: background-color 170ms var(--ease-out), border-color 170ms var(--ease-out),
+    scale 110ms ease-out;
 }
 
-.btn-primary:hover {
-  background-color: var(--color-primary-hover);
-  transform: translateY(-2px);
+.btn-primary:active {
+  scale: 0.98;
 }
 
 .btn-secondary {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: inherit;
-  background-color: var(--color-white);
-  color: var(--color-text-dark);
-  padding: 16px 32px;
-  border-radius: 12px;
+  background-color: transparent;
+  color: var(--ink);
+  padding: 15px 28px;
+  border-radius: 999px;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
   text-align: center;
-  transition: background-color var(--transition-speed) ease, transform 0.2s ease;
-  border: 1px solid #E5E5E5;
+  border: 1px solid var(--line-strong);
   cursor: pointer;
+  transition: background-color 170ms var(--ease-out), border-color 170ms var(--ease-out),
+    scale 110ms ease-out;
 }
 
-.btn-secondary:hover {
-  background-color: var(--color-bg-light);
-  transform: translateY(-2px);
+.btn-secondary:active {
+  scale: 0.98;
 }
 
-/* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--accent-deep);
+    border-color: var(--accent-deep);
+  }
 
-.fade-in {
-  animation: fadeIn 0.6s ease-out forwards;
+  .btn-secondary:hover {
+    background-color: var(--surface-muted);
+    border-color: var(--ink);
+  }
 }
 
 @media (max-width: 768px) {
   .container {
     padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-secondary {
+    transition-duration: 1ms;
+  }
+
+  .btn-primary:active,
+  .btn-secondary:active {
+    scale: 1;
   }
 }

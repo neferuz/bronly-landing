@@ -1,118 +1,124 @@
 "use client";
 
-import { motion } from 'framer-motion';
-import { Sparkles, Download, Heart, Clock, ChevronDown } from 'lucide-react';
+import Image from 'next/image';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { ArrowRight, Check } from 'lucide-react';
 import styles from './Hero.module.css';
 
+const PROOF = ['Без скачивания приложений', 'Уведомления в Telegram', 'Фиксированная подписка'];
+
+const FACES = [
+  { src: '/images/audiences/barbershop.jpg', alt: 'Барбершоп' },
+  { src: '/images/audiences/salon.jpg', alt: 'Салон красоты' },
+  { src: '/images/audiences/clinic.jpg', alt: 'Клиника' },
+  { src: '/images/audiences/nail.jpg', alt: 'Nail-студия' },
+];
+
 export default function Hero() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2
-      }
-    }
+  const reduceMotion = useReducedMotion();
+
+  const stack: Variants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.05, delayChildren: 0.04 } },
   };
 
-  const itemVariants: import('framer-motion').Variants = {
-    hidden: { y: 20, opacity: 0 },
+  const item: Variants = {
+    hidden: reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
+  };
+
+  const panel: Variants = {
+    hidden: reduceMotion ? { opacity: 0 } : { opacity: 0, x: 24 },
     visible: {
-      y: 0,
       opacity: 1,
-      transition: { duration: 0.8, ease: "easeOut" }
-    }
+      x: 0,
+      transition: { duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] },
+    },
   };
 
   return (
     <section className={styles.hero}>
-      {/* Анимированный паттерн-фон SaaS */}
-      <div className={styles.pattern}></div>
-      
-      {/* Мягкие свечения на фоне */}
-      <div className={styles.glow1}></div>
-      <div className={styles.glow2}></div>
-      
-      <div className={`container ${styles.container}`}>
-        <motion.div 
-          className={styles.content}
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.div variants={itemVariants} className={styles.badge}>
-            <Sparkles size={16} strokeWidth={2.5} className={styles.badgeIcon} />
-            <span className={styles.badgeText}>CRM нового поколения в Telegram</span>
-          </motion.div>
-          
-          <motion.h1 variants={itemVariants} className={styles.title}>
-            Автоматизируйте запись клиентов через <span className={styles.highlightWrapper}>
-              <span className={styles.highlight}>Telegram</span>
-              <svg className={styles.highlightSvg} viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                <path 
-                  className={styles.highlightPath}
-                  d="M 20 95 C -10 95, -10 15, 20 15 L 180 15 C 210 15, 210 95, 180 95 L 40 95 C 25 95, 20 105, 15 115" 
-                  stroke="var(--color-primary)" 
-                  strokeWidth="3" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round"
-                />
-                <path 
-                  className={styles.highlightArrow}
-                  d="M 15 100 L 15 115 L 30 110" 
-                  stroke="var(--color-primary)" 
-                  strokeWidth="3" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
+      <div className={styles.inner}>
+        {/* ── Left: the message ── */}
+        <motion.div className={styles.copy} variants={stack} initial="hidden" animate="visible">
+          <motion.h1 className={styles.title} variants={item}>
+            Запись клиентов
+            <br />
+            прямо в <span className={styles.accent}>Telegram</span>
           </motion.h1>
-          
-          <motion.p variants={itemVariants} className={styles.description}>
-            Bronly — онлайн-запись, CRM и рассылки в одном Telegram mini app для салонов, барбершопов, клиник и других бизнесов.
+
+          <motion.p className={styles.lede} variants={item}>
+            Онлайн-запись, CRM и рассылки в одном мини-приложении. Клиенту не нужно ничего
+            скачивать.
           </motion.p>
-          
-          <motion.div variants={itemVariants} className={styles.actions}>
-            <a href="#cta" className="btn-primary">Получить демо</a>
-            <a href="#test-drive" className="btn-secondary">Тестовый доступ</a>
+
+          <motion.ul className={styles.proof} variants={item}>
+            {PROOF.map((point) => (
+              <li key={point}>
+                <Check size={16} strokeWidth={2.5} aria-hidden="true" />
+                {point}
+              </li>
+            ))}
+          </motion.ul>
+
+          <motion.div className={styles.actions} variants={item}>
+            <a href="#cta" className={styles.primary}>
+              Получить демо
+              <ArrowRight size={17} strokeWidth={2.25} aria-hidden="true" />
+            </a>
+            <a href="#altegio-alternative" className={styles.secondary}>
+              Тестовый доступ
+            </a>
           </motion.div>
-          
-          <motion.div variants={itemVariants} className={styles.stats}>
-            <div className={styles.statItem}>
-              <div className={styles.statIcon}><Download size={18} strokeWidth={2.5} /></div>
-              <div className={styles.statText}>
-                <span className={styles.statValue}>0</span>
-                <span className={styles.statLabel}>Приложений</span>
-              </div>
-            </div>
-            <div className={styles.statDivider}></div>
-            <div className={styles.statItem}>
-              <div className={styles.statIcon}><Heart size={18} strokeWidth={2.5} /></div>
-              <div className={styles.statText}>
-                <span className={styles.statValue}>100%</span>
-                <span className={styles.statLabel}>Удобства</span>
-              </div>
-            </div>
-            <div className={styles.statDivider}></div>
-            <div className={styles.statItem}>
-              <div className={styles.statIcon}><Clock size={18} strokeWidth={2.5} /></div>
-              <div className={styles.statText}>
-                <span className={styles.statValue}>24/7</span>
-                <span className={styles.statLabel}>Запись</span>
-              </div>
-            </div>
+
+          <motion.div className={styles.social} variants={item}>
+            <ul className={styles.faces}>
+              {FACES.map((face) => (
+                <li key={face.src}>
+                  <Image
+                    src={face.src}
+                    alt={face.alt}
+                    width={36}
+                    height={36}
+                    className={styles.face}
+                  />
+                </li>
+              ))}
+            </ul>
+            <p className={styles.socialText}>
+              Барбершопы, салоны, клиники, студии и фитнес
+              <br />
+              <span>уже принимают записи через Bronly</span>
+            </p>
           </motion.div>
-          
-          <motion.a 
-            variants={itemVariants}
-            href="#audience" 
-            className={styles.scrollIndicator}
-            aria-label="Узнать больше"
-          >
-            <ChevronDown size={32} strokeWidth={1.5} />
-          </motion.a>
+        </motion.div>
+
+        {/* ── Right: the orange plane ── */}
+        <motion.div className={styles.panel} variants={panel} initial="hidden" animate="visible">
+          <div className={styles.panelInner}>
+            <div className={styles.shot}>
+              <Image
+                src="/images/audiences/barbershop.jpg"
+                alt="Мастер принимает клиента по записи"
+                fill
+                priority
+                sizes="(max-width: 1040px) 100vw, 46vw"
+                className={styles.shotImage}
+              />
+            </div>
+
+            <div className={styles.panelFoot}>
+              <div className={styles.panelStat}>
+                <span className={styles.panelValue}>24/7</span>
+                <span className={styles.panelLabel}>запись без администратора</span>
+              </div>
+              <div className={styles.panelDivider} aria-hidden="true" />
+              <div className={styles.panelStat}>
+                <span className={styles.panelValue}>0</span>
+                <span className={styles.panelLabel}>приложений скачивать</span>
+              </div>
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>
